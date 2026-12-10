@@ -77,16 +77,17 @@ FastAPI also serves the frontend at [port 8000](http://localhost:8000).
 ## Deploy with Docker
 
 The root `Dockerfile` builds the Vue frontend, installs the backend, and serves
-both from one FastAPI process on port 7860 (the Hugging Face Spaces default).
+both from one FastAPI process on `$PORT` (7860 by default).
 
 ```bash
 docker build -t datapilot .
 docker run --env-file .env -p 7860:7860 datapilot
 ```
 
-On Hugging Face Spaces (Docker SDK), add the LLM provider keys from
-`.env.example` as Space secrets. Uploaded files live on the container's
-filesystem and are cleared on restart.
+To host it free on Render, create a Blueprint from this repository: Render
+reads `render.yaml` and asks for the provider keys listed in `.env.example`.
+The free instance sleeps when idle, and uploaded files live on the container's
+filesystem, so they are cleared on restart or redeploy.
 
 ## Evaluation
 
